@@ -20,6 +20,44 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <!-- 구조화 데이터 (검색엔진·AI 크롤러가 읽는 시설 정보) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NursingHome",
+    "@id": "https://www.vipcare.co.kr/#organization",
+    "name": "브이아이피(VIP)요양원",
+    "alternateName": ["VIP요양원", "의정부 VIP요양원"],
+    "description": "경기도 의정부시 민락동에 있는 노인요양시설입니다. 기록과 시스템으로 어르신의 하루를 관리하고, 보호자가 직접 확인할 수 있도록 운영합니다.",
+    "url": "https://www.vipcare.co.kr",
+    "logo": "https://www.vipcare.co.kr/30ac331125dbc.png",
+    "image": "https://www.vipcare.co.kr/084c659323886.jpg",
+    "telephone": "+82-10-6880-5001",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "효자로 14, 701호 (민락동, 이프라자)",
+      "addressLocality": "의정부시",
+      "addressRegion": "경기도",
+      "addressCountry": "KR"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "의정부시" },
+      { "@type": "AdministrativeArea", "name": "경기도 북부" }
+    ],
+    "employee": {
+      "@type": "Person",
+      "name": "최광진",
+      "jobTitle": "원장"
+    },
+    "knowsLanguage": "ko-KR",
+    "subjectOf": {
+      "@type": "Blog",
+      "name": "VIP요양원 요양원 칼럼",
+      "url": "https://www.vipcare.co.kr/column/"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- 본고딕 = Source Han Sans KR = Noto Sans KR -->
@@ -1514,6 +1552,8 @@
     /* ══ SEC 8 — 돌봄 매뉴얼 ══ */
     function ManualSection() {
       const manuals = [
+        { t: '요양원 비용 안내 기준',         v: 'v1.0', date: '2026.12.04' },
+        { t: '장기요양등급 신청 안내',        v: 'v1.0', date: '2026.12.04' },
         { t: '보호자 상담 사례 업데이트',     v: 'v1.0', date: '2026.09.18' },
         { t: '보호자 소통 매뉴얼',           v: 'v1.5', date: '2026.05.01' },
         { t: '낙상 예방 돌봄 기준',           v: 'v1.3', date: '2026.04.15' },
@@ -2111,14 +2151,27 @@
             </div>
 
             {/* 하단 CTA */}
-            <div style={{ textAlign: 'center' }}>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
               <a
-                href="https://blog.naver.com/vip2606"
-                target="_blank" rel="noreferrer"
+                href="/column/"
                 className="btn-gold"
                 style={{ textDecoration: 'none' }}
               >
-                대표 글 더 보기
+                요양원 칼럼 보기
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a
+                href="https://blog.naver.com/vip2606"
+                target="_blank" rel="noreferrer"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 8,
+                  background: '#fff', color: '#8f6e56',
+                  border: '1px solid #DFD2C4', borderRadius: 4,
+                  padding: '15px 28px', fontSize: 15, fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                대표 블로그 글 더 보기
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
