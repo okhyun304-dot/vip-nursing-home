@@ -753,11 +753,13 @@
     function Header({ solid }) {
       const [open, setOpen] = useState(false);
       const tc = solid ? '#1A1A1A' : '#fff';
+      // href가 있으면 별도 페이지 링크, id만 있으면 같은 페이지 내 스크롤
       const links = [
         { l: '요양원 소개', id: 'about' },
         { l: '돌봄 시스템', id: 'care' },
         { l: '보호자 소통', id: 'comm' },
         { l: '시설 안내', id: 'admission' },
+        { l: '요양원 칼럼', id: 'column', href: '/column/' },
       ];
       return (
         <>
@@ -778,8 +780,10 @@
 
               {/* Desktop */}
               <div className="nav-links">
-                {links.map(({ l, id }) => (
-                  <button key={id} className="nav-link" style={{ color: tc }} onClick={() => go(id)}>{l}</button>
+                {links.map(({ l, id, href }) => (
+                  href
+                    ? <a key={id} href={href} className="nav-link" style={{ color: tc, display: 'inline-block' }}>{l}</a>
+                    : <button key={id} className="nav-link" style={{ color: tc }} onClick={() => go(id)}>{l}</button>
                 ))}
                 <button className="nav-cta" onClick={() => go('consult')}>
                   <PhIcon size={14} /> 010-6880-5001
@@ -794,8 +798,10 @@
           </nav>
 
           <div id="mob-menu" className={open ? 'open' : ''}>
-            {links.map(({ l, id }) => (
-              <button key={id} className="mob-link" onClick={() => { go(id); setOpen(false); }}>{l}</button>
+            {links.map(({ l, id, href }) => (
+              href
+                ? <a key={id} href={href} className="mob-link" style={{ display: 'block' }} onClick={() => setOpen(false)}>{l}</a>
+                : <button key={id} className="mob-link" onClick={() => { go(id); setOpen(false); }}>{l}</button>
             ))}
             <button className="mob-cta" onClick={() => { go('consult'); setOpen(false); }}>
               입소 가능 여부 상담받기
@@ -2359,6 +2365,7 @@
         { l: '시설 안내', id: 'admission' },
         { l: '돌봄 시스템', id: 'care' },
         { l: '보호자 소식', id: 'comm' },
+        { l: '요양원 칼럼', id: 'column', href: '/column/' },
         { l: '상담 문의', id: 'consult' },
       ];
       return (
@@ -2387,8 +2394,10 @@
               </div>
               <div>
                 <div className="foot-nav-title">메뉴</div>
-                {links.map(({ l, id }) => (
-                  <button key={id} className="foot-link" onClick={() => go(id)}>{l}</button>
+                {links.map(({ l, id, href }) => (
+                  href
+                    ? <a key={id} href={href} className="foot-link" style={{ display: 'block' }}>{l}</a>
+                    : <button key={id} className="foot-link" onClick={() => go(id)}>{l}</button>
                 ))}
               </div>
               <div>
