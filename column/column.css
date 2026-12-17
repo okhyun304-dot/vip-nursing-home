@@ -237,29 +237,6 @@ img { max-width: 100%; height: auto; display: block; }
 .c-foot a { color: #b68c6d; font-weight: 700; }
 .c-foot .copy { margin-top: 20px; padding-top: 18px; border-top: 1px solid #332F2C; font-size: 12.5px; color: #807A74; }
 
-/* ── 우측 하단 고정 상담 버튼 ── */
-.c-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 900;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.c-float a {
-  width: 62px; height: 62px; border-radius: 50%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2px; text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0,0,0,.18);
-  transition: transform .18s, box-shadow .18s;
-}
-.c-float a:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.24); }
-.c-float a span { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-.c-float .tel  { background: #2F6B52; color: #fff; }
-.c-float .tel:hover { background: #24523F; }
-@media (max-width: 680px) {
-  .c-float { right: 14px; bottom: 14px; gap: 8px; }
-  .c-float a { width: 56px; height: 56px; }
-  .c-float a span { font-size: 10.5px; }
-}
-@media print { .c-float { display: none; } }
-
 /* ── 영상 임베드 ── */
 .c-video { margin: 34px 0; }
 .c-video .box {

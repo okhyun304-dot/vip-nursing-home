@@ -97,28 +97,6 @@
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
     @media (max-width: 768px) { .wrap { padding: 0 20px; } }
 
-    /* ── 우측 하단 고정 상담 버튼 ── */
-    .float-btns {
-      position: fixed; right: 20px; bottom: 20px; z-index: 900;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .float-btns a {
-      width: 62px; height: 62px; border-radius: 50%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; text-decoration: none;
-      box-shadow: 0 4px 16px rgba(0,0,0,.18);
-      transition: transform .18s, box-shadow .18s;
-    }
-    .float-btns a:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.24); }
-    .float-btns a span { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-    .float-btns .f-tel { background: #2F6B52; color: #fff; }
-    .float-btns .f-tel:hover { background: #24523F; }
-    /* 모바일에는 하단 전화 바(#mob-phone-cta)가 따로 있어 중복되므로 숨김 */
-    @media (max-width: 768px) {
-      .float-btns { display: none; }
-    }
-    @media print { .float-btns { display: none; } }
-
     /* ── NAV ── */
     #nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
@@ -676,7 +654,7 @@
     /* ── Mobile phone CTA ── */
     #mob-phone-cta {
       display: none; position: fixed; bottom: 0; left: 0; right: 0;
-      background: #2F6B52; z-index: 998;
+      background: #b68c6d; z-index: 998;
     }
     #mob-phone-cta a {
       display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -2446,18 +2424,6 @@
       );
     }
 
-    /* ══ 우측 하단 고정 상담 버튼 ══ */
-    function FloatBtns() {
-      return (
-        <div className="float-btns">
-          <a className="f-tel" href="tel:010-6880-5001" aria-label="전화 상담">
-            <PhIcon size={22} />
-            <span>전화상담</span>
-          </a>
-        </div>
-      );
-    }
-
     /* ══ APP ══ */
     function App() {
       const [solid, setSolid] = useState(false);
@@ -2512,7 +2478,6 @@
             <ConsultSection />
           </main>
           <Footer />
-          <FloatBtns />
 
           {/* Mobile phone CTA */}
           <div id="mob-phone-cta">
