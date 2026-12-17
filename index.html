@@ -2431,6 +2431,32 @@
         return () => window.removeEventListener('scroll', h);
       }, []);
 
+      /* 칼럼 등 다른 페이지에서 /#care 처럼 들어온 경우,
+         React가 그리기 전에 브라우저가 먼저 점프를 시도해 실패한다.
+         그려진 뒤 해당 섹션으로 다시 이동시킨다. */
+      useEffect(() => {
+        const id = window.location.hash.slice(1);
+        if (!id) return;
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';   // 전역 smooth가 중간에 끊기는 것 방지
+        const jump = () => {
+          const el = document.getElementById(id);
+          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+        };
+        let n = 0;
+        const t = setInterval(() => {         // 이미지가 늦게 로드되며 위치가 밀리므로 잠깐 보정 반복
+          jump();
+          if (++n >= 12) { clearInterval(t); root.style.scrollBehavior = prev; }
+        }, 120);
+        window.addEventListener('load', jump);
+        return () => {
+          clearInterval(t);
+          root.style.scrollBehavior = prev;
+          window.removeEventListener('load', jump);
+        };
+      }, []);
+
       return (
         <>
           <Header solid={solid} />
