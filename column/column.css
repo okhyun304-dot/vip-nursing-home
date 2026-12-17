@@ -38,12 +38,12 @@ img { max-width: 100%; height: auto; display: block; }
 .c-nav-link.on { color: #b68c6d; font-weight: 700; }
 .c-nav-tel {
   display: flex; align-items: center; gap: 7px;
-  background: #b68c6d; color: #fff !important;
+  background: #2F6B52; color: #fff !important;
   padding: 9px 18px; border-radius: 5px;
   font-size: 14px; font-weight: 700;
   transition: background 0.2s; white-space: nowrap;
 }
-.c-nav-tel:hover { background: #8f6e56; }
+.c-nav-tel:hover { background: #24523F; }
 .c-burger { display: none; background: none; border: none; padding: 4px; color: #1A1A1A; cursor: pointer; }
 @media (max-width: 860px) {
   .c-nav-links { display: none; }
@@ -65,7 +65,7 @@ img { max-width: 100%; height: auto; display: block; }
 .c-mob-link.on { color: #b68c6d; }
 .c-mob-cta {
   display: block; text-align: center;
-  background: #b68c6d; color: #fff !important;
+  background: #2F6B52; color: #fff !important;
   padding: 16px; border-radius: 6px;
   font-size: 17px; font-weight: 700; margin-top: 16px;
 }
@@ -176,11 +176,11 @@ img { max-width: 100%; height: auto; display: block; }
 .c-cta p { font-size: 15.5px; color: #5C5754; line-height: 1.85; margin-bottom: 22px; }
 .c-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: #b68c6d; color: #fff !important;
+  background: #2F6B52; color: #fff !important;
   padding: 15px 30px; border-radius: 4px;
   font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
 }
-.c-btn:hover { background: #8f6e56; }
+.c-btn:hover { background: #24523F; }
 .c-btn.ghost { background: #fff; color: #8f6e56 !important; border: 1px solid #DFD2C4; }
 .c-btn.ghost:hover { background: #fff; border-color: #b68c6d; }
 .c-cta .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -251,8 +251,8 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .c-float a:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.24); }
 .c-float a span { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-.c-float .tel  { background: #b68c6d; color: #fff; }
-.c-float .tel:hover { background: #8f6e56; }
+.c-float .tel  { background: #2F6B52; color: #fff; }
+.c-float .tel:hover { background: #24523F; }
 @media (max-width: 680px) {
   .c-float { right: 14px; bottom: 14px; gap: 8px; }
   .c-float a { width: 56px; height: 56px; }

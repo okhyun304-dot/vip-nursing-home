@@ -85,6 +85,8 @@
     /* ── Colour palette ──
        Rose-gold:      #b68c6d  (로고 메인 컬러)
        Rose-gold dark: #8f6e56
+       Action green:   #2F6B52  (전화·상담 버튼 전용)
+       Action green dark: #24523F
        Rose-gold bg:   #FAF6F2  (warm section bg)
        Text:           #1A1A1A
        Muted:          #5C5754
@@ -109,12 +111,11 @@
     }
     .float-btns a:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.24); }
     .float-btns a span { font-size: 11px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-    .float-btns .f-tel { background: #b68c6d; color: #fff; }
-    .float-btns .f-tel:hover { background: #8f6e56; }
-    @media (max-width: 680px) {
-      .float-btns { right: 14px; bottom: 14px; gap: 8px; }
-      .float-btns a { width: 56px; height: 56px; }
-      .float-btns a span { font-size: 10.5px; }
+    .float-btns .f-tel { background: #2F6B52; color: #fff; }
+    .float-btns .f-tel:hover { background: #24523F; }
+    /* 모바일에는 하단 전화 바(#mob-phone-cta)가 따로 있어 중복되므로 숨김 */
+    @media (max-width: 768px) {
+      .float-btns { display: none; }
     }
     @media print { .float-btns { display: none; } }
 
@@ -138,12 +139,12 @@
     }
     .nav-cta {
       display: flex; align-items: center; gap: 7px;
-      background: #b68c6d; color: #fff;
+      background: #2F6B52; color: #fff;
       padding: 9px 18px; border-radius: 5px; border: none;
       font-size: 14px; font-weight: 700;
       transition: background 0.2s;
     }
-    .nav-cta:hover { background: #8f6e56; }
+    .nav-cta:hover { background: #24523F; }
     .hamburger { display: none; background: none; border: none; padding: 4px; }
     @media (max-width: 860px) {
       .nav-links { display: none; }
@@ -163,7 +164,7 @@
       text-align: left; color: #1A1A1A;
     }
     .mob-cta {
-      background: #b68c6d; color: #fff;
+      background: #2F6B52; color: #fff;
       padding: 16px; border: none; border-radius: 6px;
       font-size: 17px; font-weight: 700; margin-top: 16px;
     }
@@ -212,12 +213,12 @@
     .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-gold {
       display: inline-flex; align-items: center; gap: 8px;
-      background: #b68c6d; color: #fff;
+      background: #2F6B52; color: #fff;
       padding: 14px 28px; border-radius: 5px; border: none;
       font-size: 15px; font-weight: 700;
       transition: background 0.2s, transform 0.15s;
     }
-    .btn-gold:hover { background: #8f6e56; transform: translateY(-1px); }
+    .btn-gold:hover { background: #24523F; transform: translateY(-1px); }
     .btn-outline-white {
       display: inline-flex; align-items: center; gap: 8px;
       background: transparent; color: rgba(255,255,255,0.8);
@@ -566,13 +567,13 @@
     .consult-body strong { color: rgba(255,255,255,0.9); }
     .btn-gold-lg {
       display: inline-flex; align-items: center; gap: 8px;
-      background: #b68c6d; color: #fff; border: none;
+      background: #2F6B52; color: #fff; border: none;
       padding: 16px 32px; border-radius: 5px;
       font-size: 16px; font-weight: 800;
       transition: background 0.2s, transform 0.15s;
       justify-content: center;
     }
-    .btn-gold-lg:hover { background: #8f6e56; transform: translateY(-1px); }
+    .btn-gold-lg:hover { background: #24523F; transform: translateY(-1px); }
     .consult-phone {
       display: flex; align-items: center;
       gap: 8px; margin-top: 20px; flex-wrap: wrap;
@@ -613,12 +614,12 @@
     }
     .form-textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
     .form-submit {
-      width: 100%; background: #b68c6d; color: #fff; border: none;
+      width: 100%; background: #2F6B52; color: #fff; border: none;
       padding: 15px; border-radius: 5px; font-family: inherit;
       font-size: 15px; font-weight: 800; cursor: pointer;
       margin-top: 8px; transition: background 0.2s, transform 0.15s;
     }
-    .form-submit:hover { background: #8f6e56; transform: translateY(-1px); }
+    .form-submit:hover { background: #24523F; transform: translateY(-1px); }
     .form-notice {
       font-size: 11px; color: rgba(255,255,255,0.25);
       margin-top: 10px; text-align: center; line-height: 1.6;
@@ -665,17 +666,17 @@
     .foot-link:hover { color: rgba(255,255,255,0.75); }
     .foot-phone { color: #b68c6d; font-size: 18px; font-weight: 800; margin-bottom: 14px; }
     .foot-cta {
-      background: #b68c6d; color: #fff; border: none;
+      background: #2F6B52; color: #fff; border: none;
       padding: 11px 20px; border-radius: 4px; font-size: 14px; font-weight: 700;
       transition: background 0.2s; width: 100%;
     }
-    .foot-cta:hover { background: #8f6e56; }
+    .foot-cta:hover { background: #24523F; }
     .foot-copy { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; }
 
     /* ── Mobile phone CTA ── */
     #mob-phone-cta {
       display: none; position: fixed; bottom: 0; left: 0; right: 0;
-      background: #b68c6d; z-index: 998;
+      background: #2F6B52; z-index: 998;
     }
     #mob-phone-cta a {
       display: flex; align-items: center; justify-content: center; gap: 10px;
